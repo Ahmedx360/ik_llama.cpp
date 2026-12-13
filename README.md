@@ -72,6 +72,13 @@ cmake --build build --config Release -j$(nproc)
 ### Windows build
 For step-by-step instructions for a successful Windows build, see [docs/build.md](docs/build.md).
 
+For a Windows x64 PC with an RTX 5050, run `scripts\build-windows-rtx5050.bat`
+from an x64 Visual Studio Developer Command Prompt. Install CMake, Visual Studio
+2022 C++ build tools, and CUDA Toolkit 12.8.x first. The script builds
+`llama-cli.exe` and `llama-server.exe` for the RTX 5050 (CUDA architecture 12.0)
+and detects CPU features on the build PC. The executables and CUDA runtime DLLs
+are placed in `build-windows-rtx5050\bin\Release`.
+
 ### Run
 
 Download `.gguf` model files (e.g. [bartowski/Qwen_Qwen3-0.6B-IQ4_NL.gguf](https://huggingface.co/bartowski/Qwen_Qwen3-0.6B-GGUF/blob/main/Qwen_Qwen3-0.6B-IQ4_NL.gguf)) to your favorite directory (e.g. `/my_local_files/gguf`).

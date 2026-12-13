@@ -1,0 +1,40 @@
+name: Build Windows RTX 5050 binaries
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - copilot/build-windows-rtx5050
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Install CUDA Toolkit
+        uses: Jimver/cuda-toolkit@v0.2.36
+        with:
+          cuda: "12.8.1"
+
+      - name: Build
+        shell: cmd
+        run: scripts\build-windows-rtx5050.bat
+
+      - name: Upload Windows binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: ik-llama-windows-rtx5050
+          path: build-windows-rtx5050/bin/Release/
+          if-no-files-found: error
+          retention-days: 7
